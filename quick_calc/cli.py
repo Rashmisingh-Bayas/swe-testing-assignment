@@ -2,33 +2,33 @@ from quick_calc.calculator import Calculator
 
 calc = Calculator()
 
-number1 = float(input("Enter First Number: "))
-number2 = float(input("Enter Second Number: "))
+print("Welcome to Quick-Calc!")
+print("-" * 25)
 
-operation = input("\nWhat operation do you want to perform (+, -, *, /, C)? ")
+num1 = float(input("First number: "))
+num2 = float(input("Second number: "))
 
-if operation == "+":
-    result = calc.add(number1, number2)
-    print("Result:", result)
+print("\nOperations: + | - | * | / | C (clear)")
+op = input("Pick one: ").strip()
 
-elif operation == "-":
-    result = calc.subtract(number1, number2)
-    print("Result:", result)
+if op == "+":
+    print(f"\n{num1} + {num2} = {calc.add(num1, num2)}")
 
-elif operation == "*":
-    result = calc.multiply(number1, number2)
-    print("Result:", result)
+elif op == "-":
+    print(f"\n{num1} - {num2} = {calc.subtract(num1, num2)}")
 
-elif operation == "/":
+elif op == "*":
+    print(f"\n{num1} * {num2} = {calc.multiply(num1, num2)}")
+
+elif op == "/":
     try:
-        result = calc.divide(number1, number2)
-        print("Result:", result)
-    except ValueError as e:
-        print(e)
+        print(f"\n{num1} / {num2} = {calc.divide(num1, num2)}")
+    except ValueError:
+        print("\nOops! Can't divide by zero.")
 
-elif operation.upper() == "C":
-    result = calc.clear()
-    print("Calculator cleared. Result:", result)
+elif op.upper() == "C":
+    calc.clear()
+    print("\nCleared! Everything is back to zero.")
 
 else:
-    print("Invalid operation selected.")
+    print("\nDidn't recognise that operation, try again.")
